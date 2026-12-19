@@ -8,7 +8,7 @@ Models: from ["Prop Pack 4"](https://smutba.se/project/105f65ac-0471-4474-8e87-0
 ## Requirements
 - Secret Flasher Manaka (tested with v1.1.3)
 - BepInEx 6 for IL2CPP (tested with build 738)
-- **FMF 1.0.0** or newer - it brings RestraintHub 2.5, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
+- **FMF 1.0.0** or newer - it brings RestraintHub 2.7, which this version needs (a standalone RestraintHub 2.4 or older is not enough)
 
 ## Install
 Extract the zip into the game folder (the folder with `SecretFlasherManaka.exe`). You get `BepInEx/plugins/Binders/`.
@@ -21,6 +21,9 @@ She crawls slower than normal. Running, standing up, pose skills, peeing and eve
 The sleeves are shaped to her body.
 
 Missions (Custom Missions v2) can put them on and lock them through FMF's restraint functions: `RtHub_Apply("Binders")` - see [Missions.md](https://github.com/FlanderDev-NSFW/SFM-RestraintHub/blob/main/docs/Missions.md).
+
+**Links:** while it is on, FMF's Links tab (and its aiming mode) offers the sleeves' ends at her wrists and ankles as connection points - hook a chain, rope or
+leash from there to a floor ring, a post, a wall eye or a pole, and she can't walk further than the link is long.
 
 ## Settings
 `BepInEx/config/FlanderDev.SFM.Binders.cfg` (created on the first start). Most useful:
@@ -42,7 +45,7 @@ Single-player / offline only. Code: MIT licence (`LICENSE.txt`). Models: from ["
 ## Building from source
 - .NET SDK 8, and a copy of the game with BepInEx 6 IL2CPP started once: copy `Directory.Build.local.props.example` to
   `Directory.Build.local.props` and set `GameDir`. Then `dotnet build src/Binders/Binders.csproj -c Release`.
-- It compiles against RestraintHub's API (2.5, shipped with [FMF](https://github.com/FlanderDev-NSFW/SFM-FMF)): `lib/RestraintHub/RestraintHub.dll` (`build/ci.py deps` fetches it), or the one FMF installed in the game.
+- It compiles against RestraintHub's API (2.7, shipped with [FMF](https://github.com/FlanderDev-NSFW/SFM-FMF)): `lib/RestraintHub/RestraintHub.dll` (`build/ci.py deps` fetches it), or the one FMF installed in the game.
 - The source of the mod is `src/Binders` and its tests (`tests/`); `lib/SfmKit` is a copy of the shared [SfmKit](https://github.com/FlanderDev-NSFW/SfmKit)
   library; `docs/` holds the developer notes.
 - Every push to `main` builds, tests and releases it (`.github/workflows/release.yml`, `build/ci.py`).

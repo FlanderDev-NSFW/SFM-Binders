@@ -136,3 +136,8 @@ are fitted to, drawn over her (white where it lies outside her drawn body; hide 
 - The elbows follow the crawl's hand steps and the knees its knee steps, so she crawls with the game's rhythm; the feet are not
   animated.
 - Other actions that stand her up (interactions, events) play out folded until she is crawling again.
+
+## Links (RestraintHub 2.7, 2026-12-19, L3)
+`Wearable.Connectors` (in `Plugin.cs`): the sleeves' ends at her wrists and ankles - FMF's links hook there while it is worn. Each point is a part of the model (or her
+bone), found by path once and again after a rebuild; positions measured on her through FMF (`LinkDebug.Parts`). Checked in FMF's
+dev copy: the points listed while worn and gone when taken off (FMF unhooks a link whose end is gone after 1 s).

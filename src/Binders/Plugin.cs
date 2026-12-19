@@ -15,7 +15,7 @@ namespace Binders
     /// shins against her thighs, in leather sleeves, and keeps her crawling on elbows and knees until she struggles free (F).
     /// </summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(Hub.Guid, "^2.5.0")] // RestraintHub 2.5 (shipped with FMF): FMF's screen (U), PutOn / TakeOff, mission settings
+    [BepInDependency(Hub.Guid, "^2.7.0")] // RestraintHub 2.7 (shipped with FMF; link connectors came in 2.7): FMF's screen (U), PutOn / TakeOff, mission settings
     public sealed class Plugin : BasePlugin
     {
         public const string PluginGuid = "FlanderDev.SFM.Binders";
@@ -87,6 +87,14 @@ namespace Binders
                 TakeOff = () => BinderController.Release(),
                 Attempt = () => BinderController.Instance == null ? 0f : BinderController.Instance.Machine.Attempt,
                 OnInput = i => { var c = BinderController.Instance; if (c != null) c.OnInput(i); },
+                // RestraintHub 2.7: where FMF's links hook to it - the sleeves' ends at her wrists and ankles (her bones).
+                Connectors = new[]
+                {
+                    new Connector { Id = "wristL", Label = () => "Arm binder (left wrist)", Bone = () => HerBone(UnityEngine.HumanBodyBones.LeftHand), Capacity = 2 },
+                    new Connector { Id = "wristR", Label = () => "Arm binder (right wrist)", Bone = () => HerBone(UnityEngine.HumanBodyBones.RightHand), Capacity = 2 },
+                    new Connector { Id = "ankleL", Label = () => "Leg binder (left ankle)", Bone = () => HerBone(UnityEngine.HumanBodyBones.LeftFoot), Capacity = 2 },
+                    new Connector { Id = "ankleR", Label = () => "Leg binder (right ankle)", Bone = () => HerBone(UnityEngine.HumanBodyBones.RightFoot), Capacity = 2 },
+                },
             };
             Hub.Register(Entry);
             Logger.LogInfo("[SFM-ACCEPT] load: " + PluginName + " " + PluginVersion + " ready (" + BinderController.Model.Parts.Count + " sleeves)");
@@ -97,6 +105,12 @@ namespace Binders
             using Stream s = typeof(Plugin).Assembly.GetManifestResourceStream(ModelResource)
                              ?? throw new FileNotFoundException("embedded resource " + ModelResource + " missing");
             return BinderModel.Read(s);
+        }
+
+        private static UnityEngine.Transform HerBone(UnityEngine.HumanBodyBones b)
+        {
+            var anim = ExposureUnnoticed2.Object3D.Player.Scripts.PlayerController.Instance?.Pca?.Animator;
+            return anim == null ? null : anim.GetBoneTransform(b);
         }
     }
 }
